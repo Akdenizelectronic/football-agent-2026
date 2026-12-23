@@ -1,0 +1,134 @@
+/* Football Agent 2026 — Broadcast Dark Theme & Design Tokens */
+
+:root {
+  /* Yüzeyler */
+  --bg-app: #060a13;
+  --bg-topbar: #0b1120;
+  --bg-sidebar: #090f1d;
+  --bg-panel: #0f172a;
+  --bg-panel-alt: #131d33;
+  --bg-elevated: #182540;
+  --bg-hover: #1e2e4f;
+  --bg-input: #080d19;
+
+  /* Çizgiler */
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-default: rgba(148, 163, 184, 0.2);
+  --border-strong: rgba(148, 163, 184, 0.34);
+
+  /* Vurgu Renkleri */
+  --emerald: #10b981;
+  --emerald-bright: #34d399;
+  --emerald-dark: #059669;
+  --emerald-soft: rgba(16, 185, 129, 0.15);
+  --emerald-glow: rgba(16, 185, 129, 0.28);
+
+  --gold: #f59e0b;
+  --gold-bright: #fbbf24;
+  --gold-soft: rgba(245, 158, 11, 0.16);
+
+  --ice: #38bdf8;
+  --ice-bright: #7dd3fc;
+  --ice-soft: rgba(56, 189, 248, 0.15);
+
+  --crimson: #ef4444;
+  --crimson-bright: #f87171;
+  --crimson-soft: rgba(239, 68, 68, 0.16);
+
+  --purple: #a855f7;
+  --purple-bright: #c084fc;
+  --purple-soft: rgba(168, 85, 247, 0.18);
+
+  /* Metin */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Tipografi */
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+
+  /* Yuvarlatma & Gölgeler */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 6px 24px rgba(2, 6, 23, 0.45);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72);
+
+  /* Geçiş */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.emerald { color: var(--emerald-bright) !important; }
+.gold { color: var(--gold-bright) !important; }
+.ice { color: var(--ice-bright) !important; }
+.crimson { color: var(--crimson-bright) !important; }
+.purple { color: var(--purple-bright) !important; }
+.muted { color: var(--text-secondary) !important; }
+
+.hidden {
+  display: none !important;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border-default);
+  border-radius: 4px;
+}
+
+/* Özel Kaydırma Çubuğu */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(6, 10, 19, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}

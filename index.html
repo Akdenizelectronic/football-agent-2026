@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Agent 2026 — Futbol Menajerliği &amp; Temsilcilik Simülasyonu</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- BAŞLANGIÇ & YENİ KARİYER KURULUM EKRANI -->
+  <div id="start-screen" class="start-screen" role="region" aria-label="Football Agent 2026 Kariyer Başlatma"></div>
+  <input id="start-import-json-input" type="file" accept=".json,application/json" class="hidden" />
+
+  <div id="app-shell" class="app-shell hidden">
+    <!-- ÜST KOMUTA BARI -->
+    <header id="top-bar" class="top-bar">
+      <div class="top-brand">
+        <div id="brand-emblem-top" class="brand-emblem" aria-hidden="true"></div>
+        <div class="brand-text">
+          <span id="agency-name-top" class="brand-title">FOOTBALL AGENT 2026</span>
+          <div class="brand-sub tabular">
+            <span id="manager-name-top" class="brand-manager"></span>
+            <span class="brand-sep">·</span>
+            <span id="season-date-top">Sezon 2026/27 · H1/36</span>
+          </div>
+        </div>
+        <span id="window-badge-top" class="window-pill open">YAZ TRANSFERİ AÇIK</span>
+      </div>
+
+      <div class="top-metrics">
+        <div class="metric-chip" title="Ajans Nakdi">
+          <span class="metric-label">AJANS NAKDİ</span>
+          <span id="top-cash" class="metric-value emerald tabular">€250.000</span>
+        </div>
+        <div class="metric-chip" title="Haftalık Net Gelir / Gider">
+          <span class="metric-label">HAFTALIK NET</span>
+          <span id="top-net" class="metric-value tabular">€0</span>
+        </div>
+        <div class="metric-chip" title="Ajans İtibarı (0-100)">
+          <span class="metric-label">İTİBAR</span>
+          <span id="top-rep" class="metric-value gold tabular">28 / 100</span>
+        </div>
+        <div class="metric-chip" title="Aktif Temsil Edilen Oyuncu / Kapasite">
+          <span class="metric-label">OYUNCULAR</span>
+          <span id="top-clients" class="metric-value ice tabular">3 / 6</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-global-search" class="btn-icon-search" type="button" title="Oyuncu veya Kulüp Ara (/ veya Ctrl+K)">
+          <span class="search-glyph">⌕</span>
+          <span class="search-placeholder">Ara...</span>
+          <kbd>/</kbd>
+        </button>
+        <button id="btn-advance-week" class="btn-advance" type="button" title="Haftayı İlerlet (Space)">
+          <span class="advance-main">HAFTA İLERLET</span>
+          <kbd class="advance-kbd">SPACE</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- ANA GÖVDE -->
+    <div class="app-body">
+      <!-- SOL MENÜ (9 Kırpılmayan Sekme) -->
+      <aside id="sidebar" class="sidebar" aria-label="Ana Menü">
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="dashboard" type="button">
+            <span class="nav-icon">◈</span>
+            <span class="nav-label">Genel Bakış</span>
+            <span id="badge-dashboard" class="nav-badge hidden">0</span>
+            <kbd class="nav-key">1</kbd>
+          </button>
+          <button class="nav-item" data-tab="clients" type="button">
+            <span class="nav-icon">★</span>
+            <span class="nav-label">Oyuncularım</span>
+            <span id="badge-clients" class="nav-badge neutral">0</span>
+            <kbd class="nav-key">2</kbd>
+          </button>
+          <button class="nav-item" data-tab="scout" type="button">
+            <span class="nav-icon">◎</span>
+            <span class="nav-label">Gözlemci Havuzu</span>
+            <span id="badge-scout" class="nav-badge ice">0</span>
+            <kbd class="nav-key">3</kbd>
+          </button>
+          <button class="nav-item" data-tab="transfers" type="button">
+            <span class="nav-icon">⇄</span>
+            <span class="nav-label">Transfer Masası</span>
+            <span id="badge-transfers" class="nav-badge gold hidden">0</span>
+            <kbd class="nav-key">4</kbd>
+          </button>
+          <button class="nav-item" data-tab="leagues" type="button">
+            <span class="nav-icon">▤</span>
+            <span class="nav-label">Ligler &amp; Puan</span>
+            <kbd class="nav-key">5</kbd>
+          </button>
+          <button class="nav-item" data-tab="match" type="button">
+            <span class="nav-icon">▶</span>
+            <span class="nav-label">Canlı Maç 2D</span>
+            <span id="badge-match" class="nav-badge emerald hidden">CANLI</span>
+            <kbd class="nav-key">6</kbd>
+          </button>
+          <button class="nav-item" data-tab="market" type="button">
+            <span class="nav-icon">◆</span>
+            <span class="nav-label">Borsa &amp; Başkanlık</span>
+            <span id="badge-market" class="nav-badge purple hidden">0</span>
+            <kbd class="nav-key">7</kbd>
+          </button>
+          <button class="nav-item" data-tab="agency" type="button">
+            <span class="nav-icon">▲</span>
+            <span class="nav-label">Ajans &amp; Personel</span>
+            <kbd class="nav-key">8</kbd>
+          </button>
+          <div class="nav-divider"></div>
+          <button class="nav-item" data-tab="settings" type="button">
+            <span class="nav-icon">⚙</span>
+            <span class="nav-label">Kayıt / Ayarlar</span>
+            <kbd class="nav-key">9</kbd>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="scout-points-box">
+            <div class="sp-row">
+              <span class="sp-label">Gözlemci Puanı</span>
+              <span id="sidebar-scout-pts" class="sp-val tabular">4 / 4</span>
+            </div>
+            <div class="sp-bar-track">
+              <div id="sidebar-scout-bar" class="sp-bar-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="shortcuts-hint">
+            <span><kbd>Space</kbd> Hafta İlerlet</span>
+            <span><kbd>1-9</kbd> Sekmeler · <kbd>/</kbd> Ara</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- İÇERİK ALANI -->
+      <main id="main-content" class="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- MODAL KATMANI (Oyuncu / Kulüp / Temsilcilik Teklifi) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-container" class="modal-container"></div>
+  </div>
+
+  <!-- GLOBAL ARAMA PALETİ (/ veya Ctrl+K) -->
+  <div id="search-backdrop" class="search-backdrop hidden" role="dialog" aria-modal="true" aria-label="Hızlı Arama">
+    <div class="search-modal">
+      <div class="search-input-row">
+        <span class="search-modal-icon">⌕</span>
+        <input id="global-search-input" type="text" placeholder="Oyuncu adı, kulüp adı, mevki (ST, CAM, GK) veya ülke yazın..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="global-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- BİLDİRİM TOASTLARI -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- MODÜLER SCRIPT YÜKLEME SIRASI (Zero-Build / file:// Uyumlu) -->
+  <script defer src="js/data/leagues.js"></script>
+  <script defer src="js/data/names.js"></script>
+  <script defer src="js/data/eventsData.js"></script>
+  <script defer src="js/engine/rng.js"></script>
+  <script defer src="js/engine/economy.js"></script>
+  <script defer src="js/engine/generator.js"></script>
+  <script defer src="js/engine/events.js"></script>
+  <script defer src="js/engine/investments.js"></script>
+  <script defer src="js/engine/matchEngine.js"></script>
+  <script defer src="js/engine/simulation.js"></script>
+  <script defer src="js/engine/storage.js"></script>
+  <script defer src="js/ui/graphics.js"></script>
+  <script defer src="js/ui/charts.js"></script>
+  <script defer src="js/ui/matchCanvas.js"></script>
+  <script defer src="js/ui/app.js"></script>
+</body>
+</html>
